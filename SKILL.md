@@ -1,6 +1,6 @@
 ---
 name: circle-design
-description: The all-rounder frontend design playbook for distinctive, production-grade interfaces - design direction, typography, color, layout, motion, components, UX states, interface copy, accessibility, responsive behavior, design systems, and self-critique. Use for any UI work: new pages or apps, components, redesigns, polish passes, and design reviews.
+description: The all-rounder frontend design playbook for distinctive, production-grade interfaces - design direction, typography, color, layout, motion, components, UX states, interface copy, accessibility, responsive behavior, design systems, and self-critique. Use for any UI work - new pages or apps, components, redesigns, polish passes, and design reviews.
 ---
 
 # Circle Design
