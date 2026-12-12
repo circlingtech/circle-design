@@ -51,17 +51,22 @@ Build a modular scale with a ratio that matches the density of the product:
 Fluid type:
 
 ```css
---step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
---step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
---step-5: clamp(2.75rem, 2rem + 3.75vw, 5rem);
+:root {
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --step-5: clamp(2.75rem, 2rem + 3.75vw, 5rem);
+}
 ```
 
 Name steps by role as well as size (`--text-body`, `--text-display`). Three scales ready to steal:
 
 ```css
-/* Compact UI (dashboards) */  --ratio: 1.125;
-/* Editorial (docs, blogs) */  --ratio: 1.25;
-/* Marketing display */       --ratio: 1.333 -> clamp(3rem, 10vw, 7rem) at the top
+:root {
+  /* Compact UI (dashboards) */  --ratio: 1.125;
+  /* Editorial (docs, blogs) */  --ratio: 1.25;
+  /* Marketing display */       --ratio: 1.333;
+  --step-display: clamp(3rem, 10vw, 7rem);
+}
 ```
 
 ## Variable fonts
@@ -69,8 +74,13 @@ Name steps by role as well as size (`--text-body`, `--text-display`). Three scal
 Modern families expose axes - use them instead of loading five static weights:
 
 ```css
-h1 { font-variation-settings: "wght" 640, "opsz" 96; }
-/* common axes: wght, wdth, opsz, slnt, ital, GRAD, SOFT, WONK */
+h1 {
+  font-weight: 640;              /* high-level property, when supported */
+  font-optical-sizing: auto;    /* let opsz follow the rendered size */
+}
+/* Low-level axes: wght, wdth, opsz, slnt, ital, GRAD, SOFT, WONK.
+   font-variation-settings is a low-level override and can disable the
+   high-level properties above - use it only for an axis with no high-level API. */
 ```
 
 - `opsz` (optical size) is free quality: let it auto-match with `font-optical-sizing: auto`.

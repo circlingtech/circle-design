@@ -5,7 +5,9 @@ Design survives implementation only if the code is as deliberate as the layout.
 ## Modern CSS (any stack)
 
 ```css
-/* nesting, :has, container queries, oklch, clamp - baseline in 2026 */
+/* nesting, :has, container queries, oklch, clamp - baseline in 2026.
+   @custom-media is NOT baseline; use a build step or plain @media. */
+.card-wrap { container: card / inline-size; }
 .card { padding: var(--space-4); }
 .card:has(img) { padding: 0; }
 .card img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
@@ -85,11 +87,17 @@ Key habits:
 
 ## Responsive implementation
 
-- Breakpoints as custom media queries in one place:
+- Breakpoints as named queries in one place. `@custom-media` is not Baseline in browsers as of 2026; MDN marks it limited/experimental. Use plain `@media` or lower it at build time with PostCSS Custom Media or Lightning CSS. See <https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@custom-media>.
 
 ```css
+/* Prefer plain @media unless a build step lowers @custom-media. */
+@media (min-width: 48rem) { /* --md */ }
+@media (min-width: 80rem) { /* --lg */ }
+
+/* If PostCSS Custom Media or Lightning CSS is in the pipeline:
 @custom-media --md (min-width: 48rem);
 @custom-media --lg (min-width: 80rem);
+*/
 ```
 
 - Fluid first (`clamp`), breakpoints second, container queries for components.
@@ -99,7 +107,7 @@ Key habits:
 
 - [ ] Console clean (no errors/warnings you caused)
 - [ ] No broken images or font 404s
-- [ ] Tested at 360px and one wide screen
+- [ ] Tested at 320px, 360px, and one wide screen
 - [ ] Keyboard walk done
 - [ ] Reduced motion checked
 - [ ] All states rendered at least once (loading/error/empty)

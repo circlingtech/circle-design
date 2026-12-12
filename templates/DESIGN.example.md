@@ -1,7 +1,6 @@
 # DESIGN.md - Platen & Co.
 
-> Example of `templates/DESIGN.md` filled in for the demo typewriter-service page
-> (`test-run/index.html`). Real values from that build - copy the *shape*, not the taste.
+> Example of `templates/DESIGN.md` filled in for the demo typewriter-service page in `examples/platen/index.html`. Real values from that build - copy the *shape*, not the taste.
 
 ## Principles
 
@@ -26,6 +25,7 @@ Platen & Co. is a repair shop, and the page is its paperwork. Every element shou
 | `--steel` | `oklch(0.51 0.012 75)` | secondary text, field labels |
 | `--line` | `oklch(0.80 0.012 80)` | hairlines, dotted leaders |
 | `--red` | `oklch(0.52 0.17 30)` | ONE job: the two-tone ribbon (headline second line, stamp, hover) |
+| `--on-ink` | `oklch(0.98 0.005 85)` | label on ink-filled controls |
 
 ### Type
 
@@ -37,14 +37,24 @@ Platen & Co. is a repair shop, and the page is its paperwork. Every element shou
 | lead | Archivo | `clamp(1.05rem, 1rem + 0.35vw, 1.25rem)` | 400 | 1.55 | 0 |
 | data / labels | IBM Plex Mono | 0.8125rem | 400-500 | 1.5 | 0.01em |
 
-Rule: mono is only for machine data - ticket numbers, dates, prices. Never for prose.
+Rule: mono is only for machine data - ticket numbers, dates, prices. Never for prose. The example uses system fallbacks if Archivo and IBM Plex Mono are not installed.
 
 ### Space / radius / shadow / motion
 
 - Space scale: `0.25 / 0.5 / 0.75 / 1 / 1.5 / 2 / 3 / 4 / 6 rem`
 - Radius: buttons are pills; paper cards are 6px; nothing else is rounded.
-- Shadow: paper card on ground `0 1px 2px ink/6%, 0 10px 28px ink/8%`; tag on bench `4px 4px 0 paper-2, 4px 4px 0 1px line`.
-- Motion: 180ms, `cubic-bezier(0.16, 1, 0.3, 1)`; hover/active only; reduced motion removes all.
+- Shadow recipes (valid CSS):
+  - `--shadow-paper: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent), 0 10px 28px color-mix(in oklab, var(--ink) 8%, transparent);`
+  - `--shadow-tag: 4px 4px 0 var(--paper-2), 4px 4px 0 1px var(--line);`
+- Motion: 180ms, `cubic-bezier(0.16, 1, 0.3, 1)`; hover/active only; reduced motion removes all transitions and transforms.
+
+## Quality floor
+
+- 320px CSS width and 200% zoom, no horizontal scroll.
+- Skip link, semantic landmarks, visible `:focus-visible` ring, logical tab order.
+- `--ink` on `--paper` is about 14:1; `--steel` on `--paper` is about 4.9:1; `--on-ink` on `--ink` is about 15:1.
+- Touch targets >= 44px; no hover-only essential actions.
+- No external fonts, images, scripts, or network requests in the example.
 
 ## Components
 
@@ -60,6 +70,14 @@ Rule: mono is only for machine data - ticket numbers, dates, prices. Never for p
 ### Ticket line
 - `number - name - dotted leader - price` row.
 - Rule: prices right-aligned, dotted leader is aria-hidden filler.
+
+## Component sources
+
+| Need | Catalog id / package | Version | License | Why this one | Review date |
+| --- | --- | --- | --- | --- | --- |
+| Layout, buttons, work tag, ticket line | none - hand-rolled semantic HTML/CSS | n/a | MIT (this repository) | The page is a single artifact; a component system would add weight and flatten the paperwork metaphor. | 2026-12-12 |
+
+No catalog dependency was used. If this grew into a multi-page repair portal, query `scripts/query_catalog.py` for a form/table system and record the chosen `id` here.
 
 ## Patterns
 

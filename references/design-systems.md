@@ -100,7 +100,7 @@ Rules:
 
 ## Documenting a system
 
-Produce a `DESIGN.md` (see `templates/DESIGN.md` and the filled `templates/DESIGN.example.md`) covering:
+Produce a `DESIGN.md` (see `templates/DESIGN.md`, the filled `templates/DESIGN.example.md`, and its implementation in `examples/platen/index.html`) covering:
 
 1. Principles (3-5 sentences, specific to this product)
 2. Voice & copy

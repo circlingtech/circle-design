@@ -56,7 +56,7 @@ Non-interactive content also has states: empty lists, zero results, first-run, o
 
 ## Accordions / disclosure
 
-- `<details>/<summary>` when semantics are enough; custom only when you need animation/ARIА control.
+- `<details>/<summary>` when semantics are enough; custom only when you need animation/ARIA control.
 - Summary is a clear label + state indicator (chevron rotates, not plays).
 - One-open vs many-open is a content decision, not a style one.
 
@@ -64,7 +64,7 @@ Non-interactive content also has states: empty lists, zero results, first-run, o
 
 - Hover/focus, never the only home for essential info.
 - 150-250ms delay in, fast out; never interactive content inside.
-- Accessible: `aria-describedby` or title as fallback.
+- Accessible: associate the tooltip with `aria-describedby` and show it on focus as well as hover. Do not use `title` as the accessible fallback; it is unreliable on touch, keyboard, and many screen readers.
 
 ## Dropdowns / menus
 

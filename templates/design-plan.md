@@ -7,6 +7,7 @@
 - **Product**: <what it is>
 - **Audience**: <who uses it, in what mood/context>
 - **Primary job**: <the one thing the page must accomplish>
+- **Surface mode**: <Persuade / Operate / Read / Experience, and why>
 - **World to mine for visual language**: <industry, materials, artifacts, vernacular>
 
 ## Color
@@ -19,7 +20,7 @@
 | <name> | # | muted text |
 | <name> | # | accent (its 1-2 jobs: ...) |
 
-Contrast check: body text vs bg = :1, accent vs bg = :1.
+Contrast check: body text vs bg = :1, text on accent = :1, meaningful UI boundary vs adjacent color = :1. Convert OKLCH to linear sRGB before calculating; OKLCH `L` is not WCAG luminance.
 
 ## Type
 
@@ -40,11 +41,23 @@ Contrast check: body text vs bg = :1, accent vs bg = :1.
 +------------------------------------------+
 ```
 
+Responsive floor: 320px CSS width and 200% zoom, no horizontal scroll. Content-driven breakpoints.
+
 ## Signature
 
 The ONE memorable thing: <a type treatment / interaction / graphic device / layout move>.
 
 Everything else stays quiet around it.
+
+## Components & libraries
+
+- **Need**: <the specific component or system the task requires>
+- **Catalog query**: <command used against `scripts/query_catalog.py`>
+- **Shortlist**: <3-5 entries from `assets/catalog/libraries.jsonl`, with ids>
+- **Chosen**: <id, version, license, and one-sentence reason>
+- **Upstream checks**: accessibility / keyboard behavior, maintenance, bundle cost, theming, SSR, TypeScript support
+- **If none**: <what will be built from semantic HTML instead>
+- **Rule**: one component system, one icon set, one motion language. See `references/implementation-catalog.md`.
 
 ## Principles
 
@@ -56,4 +69,5 @@ Everything else stays quiet around it.
 
 - Swap test: <where it could be any competitor's page -> what you changed>
 - Similar-prompt test: <where it matched the generic answer -> what you changed>
+- Default-dependency test: <why the chosen library is not merely the first popular result>
 - Anti-slop sweep: <tells found -> resolved or justified>

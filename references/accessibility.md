@@ -55,7 +55,7 @@ Rule of thumb: if the table says "none" or "basic", prefer a proven primitive (n
 
 ## Motion & media
 
-- `prefers-reduced-motion` respected (see `motion.md`).
+- `prefers-reduced-motion` respected (see `references/motion.md`).
 - No flashing above 3/second.
 - Audio/video: captions, transcripts, no autoplay with sound.
 - Images: meaningful ones get specific alt text; decorative ones `alt=""`.

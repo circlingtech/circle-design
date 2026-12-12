@@ -1,6 +1,11 @@
 ---
 name: circle-design
 description: The all-rounder frontend design playbook for distinctive, production-grade interfaces - design direction, typography, color, layout, motion, components, UX states, interface copy, accessibility, responsive behavior, design systems, and self-critique. Use for any UI work - new pages or apps, components, redesigns, polish passes, and design reviews.
+license: MIT
+compatibility: Offline-first. Optional network access is needed only for the hosted visual-reference library; the implementation catalog, playbooks, templates, and examples are bundled.
+metadata:
+  version: "2.0.0"
+  catalog_version: "2026-12-12"
 ---
 
 # Circle Design
@@ -11,9 +16,9 @@ This is not a checklist to decorate a page with. It is a way of making decisions
 
 ## The loop (always in this order)
 
-1. **Ground** - subject, audience, job.
-2. **Plan** - a one-page design plan: tokens, layout, principles, signature idea.
-3. **Challenge** - test the plan for uniqueness and generic defaults; revise.
+1. **Ground** - subject, audience, job, surface mode.
+2. **Plan** - a one-page design plan: tokens, layout, principles, signature idea, component strategy.
+3. **Challenge** - test the plan for uniqueness, generic defaults, and lazy dependencies; revise.
 4. **Build** - implement against the quality floor.
 5. **Critique** - review your own output as a stranger would; iterate at least once.
 
@@ -33,10 +38,11 @@ Do not skip step 3 because the plan feels good. Do not skip step 5 because the p
 
 Write a compact design plan before any code (use `templates/design-plan.md`):
 
-- **Color** - 4-6 named hex values: base background, surface, text, muted text, one accent (plus a secondary only if it earns its place).
+- **Color** - 4-6 named color values (hex or OKLCH; prefer OKLCH when building a scale): base background, surface, text, muted text, one accent (plus a secondary only if it earns its place).
 - **Type** - families and their roles, weights, and how the scale is built.
 - **Layout** - the concept in one sentence plus an ASCII wireframe; say how content is aligned and how sections vary.
 - **Signature** - the ONE memorable thing (a type treatment, an interaction, a graphic device, a layout move). Everything else stays quiet around it.
+- **Components** - query `assets/catalog/libraries.jsonl` with `scripts/query_catalog.py`, shortlist 3-5 plausible libraries or components, choose one (or none), and record why. See `references/implementation-catalog.md`.
 - **Principles** - three rules specific to this page ("dense but calm", "paper, not glass", "numbers are the hero").
 
 ## 3. Challenge it
@@ -45,6 +51,7 @@ Run these tests against the plan, then revise and say what changed:
 
 - **Swap test** - replace the product name with a competitor's. Could this page belong to any product in the category? If yes, the direction is not specific enough.
 - **Similar-prompt test** - imagine the generic answer to a similar prompt. Wherever your plan matches it, that part was a default, not a choice. Change at least the most visible one.
+- **Default-dependency test** - if the chosen library is simply the first popular result, justify it against this brief or choose a better fit. A catalog is evidence, not a prescription.
 - **Anti-slop sweep** - walk `references/anti-slop.md` and check the common tells: default palettes (cream + serif + terracotta, near-black + acid accent, purple-blue gradients), template chrome (ALL-CAPS eyebrows, middle-dot meta strings, `→` on every link), card soup, fade-up-on-every-section motion.
 
 Only after the plan survives should you write code.
@@ -53,10 +60,10 @@ Only after the plan survives should you write code.
 
 ### Quality floor (never announce it, always do it)
 
-- Responsive down to ~360px; no horizontal scroll; content-driven breakpoints.
+- Responsive down to 320px CSS width and 200% zoom; no horizontal scroll; content-driven breakpoints.
 - Full keyboard operability with a **visible** focus indicator (never `outline: none` without a replacement).
-- `prefers-reduced-motion` respected.
-- Text contrast >= 4.5:1; large text and UI boundaries >= 3:1.
+- `prefers-reduced-motion` respected: remove transforms, parallax, autoplay, scroll timelines, and view transitions; keep opacity or instant states.
+- Text contrast >= 4.5:1; large text and meaningful UI boundaries >= 3:1. Convert OKLCH to linear sRGB before calculating contrast.
 - Every interactive element has: hover, focus-visible, active, disabled - plus loading, error, empty and success states where they apply.
 - Semantic HTML first; ARIA only where native elements cannot express it.
 - Real content, not lorem ipsum. If content is missing, write plausible, specific copy.
@@ -68,7 +75,7 @@ Only after the plan survives should you write code.
 - Tokens as custom properties; name by role (`--surface`, `--text-muted`, `--accent`), not by value.
 - Watch specificity: a `.section` rule and an element `.cta` rule can silently cancel each other's padding. Audit spacing between sections after composing.
 - Use modern CSS where it simplifies: `clamp()`, `:has()`, nesting, container queries, `oklch()`, `color-mix()`, `text-wrap: balance` / `pretty`, `aspect-ratio`.
-- Animate `transform` and `opacity`; avoid layout-triggering properties.
+- Animate `transform` and `opacity`; avoid layout-triggering properties. The one narrow exception is a small `grid-template-rows` disclosure, isolated from the rest of the page.
 - Load fonts deliberately: subset, `font-display: swap`, fallback stack tuned with `size-adjust` to reduce shift.
 
 ### Implementation depth
@@ -76,6 +83,19 @@ Only after the plan survives should you write code.
 - Stack-specific notes: `references/stacks.md`.
 - Component patterns and state completeness: `references/components.md`.
 - Responsive and compositional detail: `references/layout.md`.
+- Library and component selection: `references/implementation-catalog.md`. Query the offline catalog; never load all 1,000+ entries into context.
+
+### Implementation catalog
+
+When a task needs a real dependency, use progressive disclosure:
+
+```bash
+python3 scripts/query_catalog.py --query "date picker" --stack react --limit 5
+python3 scripts/query_catalog.py --component command-palette --license MIT --limit 5
+python3 scripts/query_catalog.py --component data-table --stack web-components --mode operate --limit 5
+```
+
+Shortlist 3-5 entries, inspect upstream documentation/source for those entries only, then choose deliberately. Record the catalog `id`, version, license, and a one-sentence reason in the design plan. Verify accessibility, maintenance, bundle cost, theming, and SSR support yourself. If nothing fits, build from semantic HTML and the playbooks.
 
 ## 5. Critique it
 
@@ -91,7 +111,7 @@ Review your own work like a stranger seeing it for the first time:
 
 ## Visual references
 
-When real design evidence would help, pull references from the Circle Design library (`references/circledesign-lib.md`): pick by tag, fetch one item at a time from the library's published base URL, inspect it at full size, and extract structure - proportion, rhythm, type scale, density - never identity. Write the lesson as one checkable note and cite the item. If the library is unreachable, proceed from the written playbooks: it is an enhancer, never a blocker.
+When real design evidence would help, pull references from the Circle Design library (`references/circledesign-lib.md`): validate its manifest, pick by mode, fetch one item at a time from the pinned library host, inspect it at full size, and extract structure - proportion, rhythm, type scale, density - never identity. Write the lesson as one checkable note and cite the item. If the library is unreachable, proceed from the written playbooks: it is an enhancer, never a blocker.
 
 ## Taste rules (the short list)
 
@@ -121,13 +141,20 @@ When real design evidence would help, pull references from the Circle Design lib
 | `references/critique.md` | Reviewing anything before shipping |
 | `references/stacks.md` | Framework or CSS implementation details |
 | `references/circledesign-lib.md` | When you want to study real design images before deciding |
+| `references/implementation-catalog.md` | When choosing libraries or UI components |
+| `assets/catalog/libraries.jsonl` | The offline 1,000+ entry implementation catalog |
+| `scripts/query_catalog.py` | Query the catalog by stack, component, mode, license, or popularity |
 | `templates/design-plan.md` | Step 2 of every project |
 | `templates/DESIGN.md` | When the deliverable is a system, not a page |
 | `templates/DESIGN.example.md` | To see what a filled DESIGN.md looks like |
+| `examples/platen/index.html` | To inspect the worked example as real HTML/CSS |
+| `CONTRIBUTING.md` | Changing the skill, catalog, examples, or validation |
+| `CHANGELOG.md` | Understanding user-visible changes between versions |
 
 ## House rules
 
 - Do not stop at "looks fine". Ship something with a point of view.
 - Iterate at least once after your first critique.
+- Choose dependencies deliberately; the catalog is evidence, not a default.
 - When working across multiple passes, keep a short scratch note of what you already tried - memory is for humans, notes are for agents.
 - If the environment can screenshot, screenshot. If it can run a browser, check console and network. Evidence beats intention.

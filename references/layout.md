@@ -81,7 +81,7 @@ A page with three consecutive identical two-column sections is a page with one s
 - Fluid type and space with `clamp()` before adding breakpoints.
 - Container queries for components that live in multiple widths.
 - Touch targets >= 44px; don't put critical actions in hover-only states.
-- Test at 360px, ~768px, ~1280px, and one absurd width (1920+): max-widths and centering keep the page sane.
+- Test at 320px, 360px, ~768px, ~1280px, and one absurd width (1920+), plus 200% zoom: max-widths and centering keep the page sane.
 - Long content: guard against overflow (`min-width: 0` on flex/grid children is the classic fix), test long words, URLs, and translations.
 
 ## Common layout failures
