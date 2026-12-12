@@ -1,0 +1,29 @@
+{
+  "catalog_file": "assets/catalog/libraries.jsonl",
+  "entry_count": 1682,
+  "filters": [
+    "Excluded archived/forked repositories, awesome lists, agent skills, courses, starter apps, backend-only packages, and native-only APIs",
+    "Required a web language and a UI/library/component term in the repository description",
+    "Required a UI/component term in the npm package name or description"
+  ],
+  "generated_at": "2026-12-12",
+  "github_count": 831,
+  "license_note": "Catalog metadata is factual, not legal advice. Verify the upstream license before adopting a dependency.",
+  "npm_count": 851,
+  "query_tool": "scripts/query_catalog.py",
+  "schema_version": 1,
+  "sha256": "f42f11c20dfbac22217cce94ea7a8fc8744e11b3cbeb1e75961810433fafbc1d",
+  "signals": [
+    "stars",
+    "weekly downloads",
+    "license",
+    "last update",
+    "ecosystem",
+    "component tags",
+    "surface-mode hints"
+  ],
+  "sources": [
+    "GitHub Search API: topic-filtered public repositories with 100+ stars, updated since 2022",
+    "npm registry search: frontend packages with 1,000+ weekly downloads"
+  ]
+}

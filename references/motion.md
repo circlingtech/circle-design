@@ -61,7 +61,7 @@ Stagger between sequenced items: 40-80ms. A long stagger (200ms+) feels sluggish
 .btn:active { transform: scale(0.97); }
 ```
 
-**Accordion / disclosure** - animate `grid-template-rows` (no height measuring):
+**Accordion / disclosure** - a small `grid-template-rows` transition avoids height measuring, but it is a layout animation. Keep it isolated, short, and never combine it with other animated layout properties.
 
 ```css
 details .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-out); }
@@ -76,26 +76,36 @@ details .body > div { overflow: hidden; }
 .dialog[closing] { transition-duration: 160ms; transition-timing-function: var(--ease-in); }
 ```
 
-**Shared-element navigation** - View Transitions API for list -> detail:
+**Shared-element navigation** - View Transitions API for list -> detail. Every participating element needs a **unique** `view-transition-name`; applying the same name to every `.thumb` makes the transition invalid.
 
 ```css
+/* Assign one unique name per item, e.g. from its stable id. */
+.thumb[data-vt="item-42"] { view-transition-name: item-42; }
+.thumb[data-vt="item-43"] { view-transition-name: item-43; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 250ms; }
-.thumb { view-transition-name: item; }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 ```
 
 ```js
-document.startViewTransition?.(() => renderDetail());
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && document.startViewTransition) {
+  document.startViewTransition(() => renderDetail());
+} else {
+  renderDetail();
+}
 ```
 
-**Scroll-linked** - `animation-timeline: scroll()` for progress or subtle drift, always with a fallback:
+**Scroll-linked** - `animation-timeline: scroll()` for progress or subtle drift, always with a fallback and an explicit reduced-motion escape:
 
 ```css
 @supports (animation-timeline: scroll()) {
-  .progress { animation: grow linear; animation-timeline: scroll(root); }
-  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress { animation: grow linear; animation-timeline: scroll(root); }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
 }
 ```
 
@@ -114,20 +124,24 @@ document.startViewTransition?.(() => renderDetail());
 
 ## Accessibility & performance
 
-- Respect `prefers-reduced-motion`: remove transforms/parallax/autoplay, keep opacity or instant states.
+- Respect `prefers-reduced-motion`: remove transforms, parallax, autoplay, scroll-linked animation, and view transitions; keep opacity or instant states. A duration override alone is not enough.
+- Gate JS-driven animation separately; CSS cannot stop a requestAnimationFrame loop.
 
 ```css
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+    animation-timeline: auto !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 ```
 
-- Animate `transform` and `opacity` (compositor-friendly). Avoid animating `width`, `height`, `top/left`, `box-shadow` where possible; use `grid-template-rows` for accordions or measured heights.
+- Animate `transform` and `opacity` (compositor-friendly). Avoid animating `width`, `height`, `top/left`, `box-shadow` where possible. The one narrow exception is a small `grid-template-rows` disclosure; keep it isolated from the rest of the page.
 - `will-change` sparingly, removed after use.
 - No flashing (never more than 3 flashes/second).
 - Motion should never block interaction - content usable while animating.

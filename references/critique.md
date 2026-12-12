@@ -49,7 +49,7 @@ Review your own work as a stranger would. The goal is not to find reasons it is 
 - Radius, shadow and accent languages consistent?
 
 ### 8. Responsiveness
-- 360px, 768px, 1280px, 1920px sane? No horizontal scroll, no clipped text?
+- 320px, 360px, 768px, 1280px, 1920px sane at 200% zoom? No horizontal scroll, no clipped text?
 - Breakpoints content-driven? Touch targets >= 44px?
 
 ### 9. Motion

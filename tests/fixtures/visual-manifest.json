@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "baseUrl": "https://circledesign-lib.pages.dev",
+  "updatedAt": "2026-12-10",
+  "items": [
+    {
+      "id": "dashboard-bolt",
+      "title": "Dashboard Bolt",
+      "file": "ui/operate/dashboard-bolt.webp",
+      "tags": { "mode": "operate" }
+    },
+    {
+      "id": "optimism-io",
+      "title": "Optimism Io",
+      "file": "ui/persuade/optimism-io.webp",
+      "tags": { "mode": "persuade" }
+    },
+    {
+      "id": "example-with-teaches",
+      "title": "Example With Optional Fields",
+      "file": "ui/read/example.webp",
+      "tags": {
+        "mode": "read",
+        "surface": "article",
+        "qualities": ["type-scale", "measure"],
+        "teaches": "One dominant measure with a quiet table of contents."
+      }
+    }
+  ]
+}

@@ -98,7 +98,7 @@ Fix: use one coherent visual source - a real photograph with a treatment, one il
 - Animations slower than ~400ms for ordinary UI transitions.
 - Bounce easing on a professional product.
 
-Fix: one orchestrated page-load moment; motion that confirms actions or explains transitions; respect reduced motion. See `motion.md`.
+Fix: one orchestrated page-load moment; motion that confirms actions or explains transitions; respect reduced motion. See `references/motion.md`.
 
 ## Content tells
 
@@ -109,7 +109,7 @@ Fix: one orchestrated page-load moment; motion that confirms actions or explains
 - Invented numbers for decoration ("99.9% uptime", "10x faster") with no source.
 - Emojis in body text for tone.
 
-Fix: name things by what users understand; specifics beat superlatives; if facts are missing, write plausible domain-specific fiction and label it. See `ux-copy.md`.
+Fix: name things by what users understand; specifics beat superlatives; if facts are missing, write plausible domain-specific fiction and label it. See `references/ux-copy.md`.
 
 ## Consistency tells
 

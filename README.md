@@ -1,49 +1,69 @@
 # Circle Design
 
-An all-rounder frontend design skill for AI coding agents. It turns "make it look good" into a process: ground the design in the subject, plan a token system and one signature idea, challenge the plan against anti-slop tests, build to a quality floor, then critique the result like a stranger would.
+An all-rounder frontend design skill for AI coding agents. It turns "make it look good" into a process: ground the design in the subject, plan a token system and one signature idea, challenge the plan against anti-slop tests, choose dependencies deliberately, build to a quality floor, then critique the result like a stranger would.
 
 Not a checklist to decorate a page with - a way of making decisions.
+
+**Version 2.0.0** includes an offline catalog of **1,682 verified frontend design libraries, component collections, and UI packages** that agents can query without dumping 1,000+ links into context.
 
 ## The loop
 
 1. **Ground** - subject, audience, primary job, surface mode (Persuade / Operate / Read / Experience).
-2. **Plan** - a one-page design plan: named palette, type roles, layout concept + ASCII wireframe, signature idea, principles.
-3. **Challenge** - swap test, similar-prompt test, anti-slop sweep. Revise and say what changed.
-4. **Build** - implement against the quality floor (states, focus, contrast, reduced motion, touch targets, real content).
+2. **Plan** - a one-page design plan: named palette, type roles, layout concept + ASCII wireframe, signature idea, component strategy, principles.
+3. **Challenge** - swap test, similar-prompt test, default-dependency test, anti-slop sweep. Revise and say what changed.
+4. **Build** - implement against the quality floor: states, focus, contrast, reduced motion, 320px reflow, touch targets, real content.
 5. **Critique** - squint test, 3-second test, screenshots when available, "remove one accessory", 12-point rubric. Iterate at least once.
 
 ## What's inside
 
 | File | Purpose |
 | --- | --- |
-| `SKILL.md` | The core playbook and reference map |
-| `references/anti-slop.md` | Catalog of AI-design tells and their fixes |
-| `references/modes.md` | What "good" means on Persuade / Operate / Read / Experience surfaces |
-| `references/typography.md` | Choosing and setting type |
-| `references/color.md` | OKLCH palettes, dark mode, contrast |
-| `references/layout.md` | Composition, grids, responsive structure |
-| `references/motion.md` | Timing, easing, recipes, reduced motion |
-| `references/components.md` | State matrix and component patterns |
-| `references/ux-copy.md` | Interface writing |
-| `references/accessibility.md` | Accessibility as design material |
-| `references/design-systems.md` | Tokens and CSS architecture |
-| `references/critique.md` | The review rubric |
-| `references/stacks.md` | Implementation notes per stack |
-| `references/circledesign-lib.md` | How to use the visual reference library |
-| `templates/design-plan.md` | One-page brief template |
-| `templates/DESIGN.md` | Design-system documentation template |
-| `templates/DESIGN.example.md` | The template filled in - a worked example |
+| [SKILL.md](SKILL.md) | The core playbook, quality floor, and reference map |
+| [references/anti-slop.md](references/anti-slop.md) | Catalog of AI-design tells and their fixes |
+| [references/modes.md](references/modes.md) | What "good" means on Persuade / Operate / Read / Experience surfaces |
+| [references/typography.md](references/typography.md) | Choosing and setting type |
+| [references/color.md](references/color.md) | OKLCH palettes, dark mode, contrast |
+| [references/layout.md](references/layout.md) | Composition, grids, responsive structure |
+| [references/motion.md](references/motion.md) | Timing, easing, recipes, reduced motion |
+| [references/components.md](references/components.md) | State matrix and component patterns |
+| [references/ux-copy.md](references/ux-copy.md) | Interface writing |
+| [references/accessibility.md](references/accessibility.md) | Accessibility as design material |
+| [references/design-systems.md](references/design-systems.md) | Tokens and CSS architecture |
+| [references/critique.md](references/critique.md) | The review rubric |
+| [references/stacks.md](references/stacks.md) | Implementation notes per stack |
+| [references/circledesign-lib.md](references/circledesign-lib.md) | Hosted visual-reference library contract |
+| [references/implementation-catalog.md](references/implementation-catalog.md) | How to choose from the 1,000+ entry implementation catalog |
+| [assets/catalog/libraries.jsonl](assets/catalog/libraries.jsonl) | Offline JSONL catalog: 1,682 entries |
+| [assets/catalog/catalog-manifest.json](assets/catalog/catalog-manifest.json) | Catalog provenance, counts, filters, and checksum |
+| [scripts/query_catalog.py](scripts/query_catalog.py) | Dependency-free catalog search |
+| [templates/design-plan.md](templates/design-plan.md) | One-page brief template |
+| [templates/DESIGN.md](templates/DESIGN.md) | Design-system documentation template |
+| [templates/DESIGN.example.md](templates/DESIGN.example.md) | The template filled in - a worked example |
+| [examples/platen/index.html](examples/platen/index.html) | Self-contained implementation of the worked example |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Editorial rules, validation, and catalog maintenance |
+| [CHANGELOG.md](CHANGELOG.md) | User-visible changes and versions |
 
 ## Install
 
-Copy the `circle-design/` folder into the skills directory your agent host reads:
+The repository root **is** the skill folder: it contains `SKILL.md`, `references/`, `templates/`, `assets/`, and `scripts/` at the top level. Copy that folder into the skills directory your agent host reads:
 
 | Scope | Path |
 | --- | --- |
 | Project | `.agents/skills/circle-design/` |
 | Global | `~/.agents/skills/circle-design/` |
 
-`.agents/skills` is the primary convention (the shared Agent Skills layout). Some hosts also read `.claude/skills/` or a host-specific directory - use whichever your host documents. The skill ID is `circle-design` (derived from the folder name).
+```bash
+# Into a project
+python3 scripts/install_skill.py --project /path/to/project
+
+# Into your global Agent Skills directory
+python3 scripts/install_skill.py --global
+
+# Into an exact target
+python3 scripts/install_skill.py --target /path/to/.agents/skills/circle-design --force
+```
+
+`.agents/skills` is the primary convention. Some hosts also read `.claude/skills/` or a host-specific directory - use whichever your host documents. The skill ID is `circle-design` (derived from the folder name). The installed skill works offline; no package install or API key is required.
 
 ## Use
 
@@ -51,11 +71,42 @@ Copy the `circle-design/` folder into the skills directory your agent host reads
 - Or just ask for UI work and let the agent load it when relevant.
 - Works for new pages, components, redesigns, polish passes and design reviews.
 
+## Choose a library or component
+
+The catalog is progressive: agents query it, shortlist 3-5 entries, inspect upstream docs/source, then choose. Never load the whole JSONL into context.
+
+```bash
+python3 scripts/query_catalog.py --stats
+python3 scripts/query_catalog.py --query "date picker" --stack react --limit 5
+python3 scripts/query_catalog.py --component command-palette --license MIT --limit 5
+python3 scripts/query_catalog.py --component data-table --stack web-components --mode operate --limit 5
+python3 scripts/query_catalog.py --id github:shadcn-ui/ui --json
+python3 scripts/query_catalog.py --facets component_tags
+```
+
+Filters include `--stack`, `--category`, `--component`, `--mode`, `--source`, `--tier`, `--license`, `--min-stars`, and `--min-downloads`. See [references/implementation-catalog.md](references/implementation-catalog.md) for the selection rubric.
+
+Catalog provenance: topic-filtered public GitHub repositories with 100+ stars and npm packages with 1,000+ weekly downloads. Awesome lists, agent skills, courses, starter apps, backend-only packages, native-only APIs, archived repositories, and forks are filtered out. Metadata is a shortlist signal, not an endorsement: verify the upstream license, accessibility claims, maintenance, and fit with the brief.
+
 ## Visual reference library
 
-The skill can pull real design references from the hosted library at
-`https://circledesign-lib.pages.dev` (`/manifest.json` indexes the webp files).
-Agents fetch one reference at a time, inspect it, and extract structure - never identity. If the library is unreachable, the written playbooks carry the work.
+The skill can pull real design references from the hosted library at `https://circledesign-lib.pages.dev` (`/manifest.json` indexes the webp files). Agents validate the manifest, fetch one reference at a time, inspect it, and extract structure - never identity. If the library is unreachable, the written playbooks carry the work. The live contract is documented in [references/circledesign-lib.md](references/circledesign-lib.md) and validated against `assets/schemas/visual-manifest.schema.json`.
+
+## Validate
+
+```bash
+python3 scripts/validate_skill.py
+python3 -m unittest discover -s tests -v
+```
+
+The validator checks frontmatter, every path token and Markdown link, catalog integrity and checksum, contrast regression pairs, guidance invariants, and the worked example. CI runs the same checks plus catalog query and installation smoke tests.
+
+To regenerate the catalog (maintainers only; requires `gh` or `GITHUB_TOKEN` and network access):
+
+```bash
+python3 scripts/refresh_catalog.py
+python3 scripts/validate_skill.py
+```
 
 ## Design principles (the short list)
 

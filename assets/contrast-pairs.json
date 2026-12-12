@@ -1,0 +1,47 @@
+{
+  "description": "Contrast regression pairs taken from references/color.md. OKLCH values are converted to linear sRGB before computing WCAG ratios.",
+  "pairs": [
+    {
+      "name": "body text on page",
+      "foreground": "oklch(0.22 0.025 250)",
+      "background": "oklch(0.98 0.008 250)",
+      "min_ratio": 4.5
+    },
+    {
+      "name": "muted text on page",
+      "foreground": "oklch(0.55 0.02 250)",
+      "background": "oklch(0.98 0.008 250)",
+      "min_ratio": 4.5
+    },
+    {
+      "name": "accent ink on accent",
+      "foreground": "oklch(0.98 0.005 250)",
+      "background": "oklch(0.52 0.18 250)",
+      "min_ratio": 4.5
+    },
+    {
+      "name": "placeholder on page",
+      "foreground": "oklch(0.54 0.014 70)",
+      "background": "oklch(0.985 0.004 70)",
+      "min_ratio": 4.5
+    },
+    {
+      "name": "muted text on page ramp",
+      "foreground": "oklch(0.50 0.016 70)",
+      "background": "oklch(0.985 0.004 70)",
+      "min_ratio": 4.5
+    },
+    {
+      "name": "white label on primary action",
+      "foreground": "oklch(0.98 0.005 30)",
+      "background": "oklch(0.52 0.16 30)",
+      "min_ratio": 4.5
+    },
+    {
+      "name": "dark muted text on dark page",
+      "foreground": "oklch(0.66 0.012 70)",
+      "background": "oklch(0.17 0.012 70)",
+      "min_ratio": 4.5
+    }
+  ]
+}
