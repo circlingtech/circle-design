@@ -13,6 +13,7 @@ All notable changes to this skill are documented here. The installed skill versi
 - `references/deep-index.md` as the single map for the deep-dive library.
 - `scripts/generate_deep_dives.py` for deterministic regeneration, plus a CI check that the generated files are current.
 - `tests/test_size.py`, a 15,000-line substantive-content floor, and validator checks that reject placeholder boilerplate and padded appendices.
+- `references/full-flow.md`: the mandatory gated flow (Intake -> Ground -> Plan -> Challenge -> Build -> Critique -> Handoff) that forces every task to use the catalog shortlist, one domain guide, one stack guide, per-component deep dives, the checklists, and the prompt libraries - each gate passing only on an existing artifact.
 
 ### Changed
 

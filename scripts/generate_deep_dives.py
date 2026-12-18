@@ -3352,6 +3352,7 @@ def deep_index() -> list[str]:
     )
     out += h(2, "How to choose")
     out += bullets([
+        "Run the gated procedure first: `references/full-flow.md` names which artifact each stage must produce.",
         "Match the task to one row above; open that file only.",
         "For library or component selection, query the catalog instead: `python3 scripts/query_catalog.py --help`.",
         "For the review vocabulary, open the relevant appendix and take a small subset - never all 540 at once.",

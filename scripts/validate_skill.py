@@ -123,7 +123,7 @@ def validate_paths() -> None:
         "SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "CHANGELOG.md",
         "references", "templates", "assets", "scripts", "examples",
         "playbooks", "checklists", "prompts",
-        "references/deep-index.md", "references/appendix-patterns.md",
+        "references/full-flow.md", "references/deep-index.md", "references/appendix-patterns.md",
         "references/appendix-glossary.md", "references/appendix-anti-patterns.md",
         "references/appendix-questions.md",
         "assets/catalog/libraries.jsonl", "assets/catalog/catalog-manifest.json",
@@ -254,6 +254,45 @@ def count_skill_lines() -> int:
 def validate_size(line_count: int) -> None:
     if line_count < 15000:
         fail(f"Skill is only {line_count} lines; this branch requires at least 15,000 lines of substantive content")
+
+
+def validate_full_flow() -> None:
+    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    flow = (ROOT / "references" / "full-flow.md").read_text(encoding="utf-8")
+    plan = (ROOT / "templates" / "design-plan.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    if "references/full-flow.md" not in skill:
+        fail("SKILL.md: must reference references/full-flow.md as the mandatory flow")
+    if "full flow" not in skill.lower():
+        fail("SKILL.md: must describe the full flow as mandatory")
+    if "references/full-flow.md" not in readme:
+        fail("README.md: must link references/full-flow.md")
+
+    for token in (
+        "scripts/query_catalog.py",
+        "references/deep-index.md",
+        "references/domains/",
+        "references/stacks/",
+        "references/components/",
+        "checklists/pre-flight.md",
+        "checklists/production.md",
+        "prompts/handoff-prompts.md",
+        "templates/design-plan.md",
+        "3-5",
+        "G2",
+        "G5",
+    ):
+        if token not in flow:
+            fail(f"references/full-flow.md: missing required flow token {token!r}")
+
+    for token in ("Catalog query", "Shortlist", "Chosen"):
+        if token not in plan:
+            fail(f"templates/design-plan.md: missing required catalog section {token!r}")
+
+    # The plan template must force a recorded catalog decision before Build.
+    if "query_catalog.py" not in plan:
+        fail("templates/design-plan.md: must name scripts/query_catalog.py in the catalog query line")
 
 
 def validate_guidance_invariants() -> None:
@@ -440,6 +479,7 @@ def main() -> int:
     validate_frontmatter()
     validate_paths()
     validate_deep_dive_quality()
+    validate_full_flow()
     validate_guidance_invariants()
     validate_contrast_pairs()
     validate_visual_manifest_fixture()

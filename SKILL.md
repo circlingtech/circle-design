@@ -25,6 +25,18 @@ This is not a checklist to decorate a page with. It is a way of making decisions
 
 Do not skip step 3 because the plan feels good. Do not skip step 5 because the page "looks fine".
 
+### The full flow is mandatory
+
+Anything bigger than a one-line copy fix runs the **full flow** in `references/full-flow.md`: seven gated stages (Intake, Ground, Plan, Challenge, Build, Critique, Handoff) that force this loop to actually use the skill's libraries and components:
+
+- **Ground** opens one matching domain guide from `references/domains/` (via `references/deep-index.md`).
+- **Plan** runs the mandatory catalog sequence against `scripts/query_catalog.py` - shortlist 3-5 ids from the 1,682-entry catalog, choose one or explicitly decline, and record it in `templates/design-plan.md`. No query, no gate.
+- **Build** loads one stack guide from `references/stacks/` and, for every component built, the matching deep dive from `references/components/` - implementing its state matrix, keyboard behavior, and ARIA contract, not just the happy path.
+- **Critique** runs `checklists/pre-flight.md` plus the mode checklist from `checklists/` and the prompts in `prompts/`.
+- **Handoff** runs `checklists/production.md` and `prompts/handoff-prompts.md`.
+
+A gate passes only when its artifact exists in the workspace. If the design plan has no catalog shortlist, G2 has not passed and Build must not start.
+
 ---
 
 ## 1. Ground it
@@ -129,6 +141,7 @@ When real design evidence would help, pull references from the Circle Design lib
 
 | File | Read it when |
 | --- | --- |
+| `references/full-flow.md` | Every task beyond a one-line fix - the mandatory gated procedure |
 | `references/anti-slop.md` | Before finalizing any design plan |
 | `references/modes.md` | Before planning - what "good" means for this surface |
 | `references/typography.md` | Choosing or setting type |
@@ -170,5 +183,6 @@ When real design evidence would help, pull references from the Circle Design lib
 - Iterate at least once after your first critique.
 - Choose dependencies deliberately; the catalog is evidence, not a default.
 - Load at most one relevant deep dive per task; `references/deep-index.md` is the map, `SKILL.md` remains the loop.
+- No Build without a filled design plan containing a catalog shortlist; no Critique without a signed checklist. The gates in `references/full-flow.md` are artifacts, not vibes.
 - When working across multiple passes, keep a short scratch note of what you already tried - memory is for humans, notes are for agents.
 - If the environment can screenshot, screenshot. If it can run a browser, check console and network. Evidence beats intention.

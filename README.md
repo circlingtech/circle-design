@@ -14,6 +14,8 @@ Not a checklist to decorate a page with - a way of making decisions.
 4. **Build** - implement against the quality floor: states, focus, contrast, reduced motion, 320px reflow, touch targets, real content.
 5. **Critique** - squint test, 3-second test, screenshots when available, "remove one accessory", 12-point rubric. Iterate at least once.
 
+For anything bigger than a one-line fix, the loop runs as the **full flow** ([references/full-flow.md](references/full-flow.md)): seven gated stages whose artifacts force the task to use the bundled libraries and components - one domain guide in Ground, a mandatory `query_catalog.py` shortlist (3-5 of the 1,682 entries) in Plan, one stack guide plus a component deep dive per component in Build, `checklists/` + `prompts/` in Critique, and `checklists/production.md` + `prompts/handoff-prompts.md` at Handoff. No gate passes without its artifact.
+
 ## What's inside
 
 | File | Purpose |
@@ -33,6 +35,7 @@ Not a checklist to decorate a page with - a way of making decisions.
 | [references/stacks.md](references/stacks.md) | Implementation notes per stack |
 | [references/circledesign-lib.md](references/circledesign-lib.md) | Hosted visual-reference library contract |
 | [references/implementation-catalog.md](references/implementation-catalog.md) | How to choose from the 1,000+ entry implementation catalog |
+| [references/full-flow.md](references/full-flow.md) | The mandatory gated procedure linking the loop to the catalog, deep dives, checklists, and prompts |
 | [references/deep-index.md](references/deep-index.md) | Index of the full deep-dive library |
 | [references/domains/saas-dashboard.md](references/domains/saas-dashboard.md) | Example domain guide; 13 domain guides live in `references/domains/` |
 | [references/stacks/react.md](references/stacks/react.md) | Example stack guide; 8 stack guides live in `references/stacks/` |
