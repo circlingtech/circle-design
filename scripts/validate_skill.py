@@ -21,7 +21,7 @@ MD_FILES = sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts)
 
 PATH_TOKEN = re.compile(
     r"^(?:SKILL\.md|README\.md|LICENSE|CONTRIBUTING\.md|CHANGELOG\.md|"
-    r"(?:references|templates|assets|scripts|examples|tests|\.github)/[A-Za-z0-9._/\-]+)$"
+    r"(?:references|templates|assets|scripts|examples|tests|playbooks|checklists|prompts|\.github)/[A-Za-z0-9._/\-]+)$"
 )
 CODE_SPAN = re.compile(r"`([^`\n]+)`")
 MD_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -102,6 +102,7 @@ def validate_frontmatter() -> None:
 
 
 ROOT_FILES = {"SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "CHANGELOG.md"}
+TOP_LEVEL_DIRS = ("references/", "templates/", "assets/", "scripts/", "examples/", "tests/", "playbooks/", "checklists/", "prompts/", ".github/")
 
 
 def resolve_path(token: str, source: Path) -> Path | None:
@@ -110,7 +111,7 @@ def resolve_path(token: str, source: Path) -> Path | None:
         return None
     if token in ROOT_FILES:
         return ROOT / token
-    if token.startswith(("references/", "templates/", "assets/", "scripts/", "examples/", "tests/", ".github/")):
+    if token.startswith(TOP_LEVEL_DIRS):
         return ROOT / token
     if token.startswith(("./", "../")):
         return (source.parent / token).resolve()
@@ -121,8 +122,13 @@ def validate_paths() -> None:
     required = [
         "SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "CHANGELOG.md",
         "references", "templates", "assets", "scripts", "examples",
+        "playbooks", "checklists", "prompts",
+        "references/deep-index.md", "references/appendix-patterns.md",
+        "references/appendix-glossary.md", "references/appendix-anti-patterns.md",
+        "references/appendix-questions.md",
         "assets/catalog/libraries.jsonl", "assets/catalog/catalog-manifest.json",
         "scripts/query_catalog.py", "scripts/validate_skill.py",
+        "scripts/generate_deep_dives.py",
     ]
     for item in required:
         if not (ROOT / item).exists():
@@ -132,6 +138,13 @@ def validate_paths() -> None:
 
     for source in MD_FILES:
         text = source.read_text(encoding="utf-8")
+        in_fence = False
+        for line_number, line in enumerate(text.splitlines(), 1):
+            if line.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if not in_fence and line.count("`") % 2:
+                fail(f"{rel(source)}:{line_number}: unterminated inline code span")
         for match in CODE_SPAN.finditer(text):
             target = resolve_path(match.group(1), source)
             if target is None:
@@ -152,6 +165,95 @@ def validate_paths() -> None:
                 fail(f"{rel(source)}:{line}: broken Markdown link {match.group(1)!r}")
         if "test-run/" in text:
             fail(f"{rel(source)}: stale test-run/ reference")
+
+
+def validate_deep_dive_quality() -> None:
+    boilerplate = (
+        "write one sentence explaining why this brief needs it",
+        "name the information it fails to encode",
+        "Record the evidence that this decision was made deliberately.",
+        "What evidence would answer it?",
+        "Dummy",
+    )
+    for source in MD_FILES:
+        text = source.read_text(encoding="utf-8")
+        for phrase in boilerplate:
+            if phrase in text:
+                fail(f"{rel(source)}: placeholder boilerplate {phrase!r} remains in generated content")
+
+    specs = {
+        "references/appendix-patterns.md": (540, 500),
+        "references/appendix-anti-patterns.md": (540, 500),
+        "references/appendix-questions.md": (540, 500),
+        "references/appendix-glossary.md": (0, 300),
+    }
+    numbered = re.compile(r"^\d+\. ")
+    for item, (min_entries, min_unique) in specs.items():
+        path = ROOT / item
+        if not path.exists():
+            fail(f"Missing deep-dive appendix: {item}")
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        entries = sum(1 for line in lines if numbered.match(line))
+        if entries < min_entries:
+            fail(f"{item}: expected at least {min_entries} numbered entries, found {entries}")
+        unique = {
+            line.strip()
+            for line in lines
+            if line.strip() and not line.startswith("#") and not line.startswith("|")
+        }
+        if len(unique) < min_unique:
+            fail(f"{item}: only {len(unique)} distinct content lines; generated prose looks padded")
+
+    expected_guides = (
+        [f"references/domains/{d}.md" for d in (
+            "saas-dashboard", "documentation-site", "ecommerce-storefront", "fintech-dashboard",
+            "health-portal", "editorial-magazine", "portfolio-studio", "education-platform",
+            "nonprofit-campaign", "hospitality-booking", "government-services", "media-streaming",
+            "community-social",
+        )]
+        + [f"references/stacks/{s}.md" for s in (
+            "react", "nextjs", "vue", "svelte", "vanilla", "tailwind", "web-components", "astro",
+        )]
+        + [f"references/components/{c}.md" for c in (
+            "dialog", "form", "data-table", "navigation", "tabs", "select", "toast", "tooltip",
+            "command-palette", "navigation-drawer", "date-picker", "accordion",
+        )]
+        + [f"playbooks/{p}.md" for p in (
+            "landing-page", "dashboard", "documentation-site", "checkout", "design-system", "redesign-pass",
+        )]
+        + [f"checklists/{c}.md" for c in ("pre-flight", "accessibility", "visual-craft", "production")]
+        + [f"prompts/{p}.md" for p in (
+            "research-prompts", "concept-prompts", "critique-prompts",
+            "implementation-prompts", "refactor-prompts", "handoff-prompts",
+        )]
+    )
+    for item in expected_guides:
+        if not (ROOT / item).exists():
+            fail(f"Missing deep-dive guide: {item}")
+
+
+TEXT_SUFFIXES = {".md", ".json", ".jsonl", ".py", ".html", ".css", ".yml", ".yaml", ".txt", ".gitignore"}
+TEXT_NAMES = {"LICENSE"}
+
+
+def count_skill_lines() -> int:
+    total = 0
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
+            continue
+        if path.suffix not in TEXT_SUFFIXES and path.name not in TEXT_NAMES:
+            continue
+        try:
+            total += len(path.read_text(encoding="utf-8").splitlines())
+        except UnicodeDecodeError:
+            continue
+    return total
+
+
+def validate_size(line_count: int) -> None:
+    if line_count < 15000:
+        fail(f"Skill is only {line_count} lines; this branch requires at least 15,000 lines of substantive content")
 
 
 def validate_guidance_invariants() -> None:
@@ -334,13 +436,16 @@ def validate_examples() -> None:
 
 
 def main() -> int:
+    line_count = count_skill_lines()
     validate_frontmatter()
     validate_paths()
+    validate_deep_dive_quality()
     validate_guidance_invariants()
     validate_contrast_pairs()
     validate_visual_manifest_fixture()
     validate_catalog()
     validate_examples()
+    validate_size(line_count)
 
     for warning in warnings:
         print(f"WARNING: {warning}")
@@ -349,7 +454,10 @@ def main() -> int:
             print(f"ERROR: {error}")
         print(f"\nValidation failed with {len(errors)} error(s).")
         return 1
-    print(f"Validation passed: {len(MD_FILES)} Markdown files, 1,000+ catalog entries, contrast pairs, examples, and skill layout.")
+    print(
+        f"Validation passed: {line_count} lines, {len(MD_FILES)} Markdown files, "
+        "1,000+ catalog entries, contrast pairs, examples, deep-dive quality, and skill layout."
+    )
     return 0
 
 

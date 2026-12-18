@@ -28,6 +28,9 @@ ITEMS = [
     "scripts",
     "examples",
     "tests",
+    "playbooks",
+    "checklists",
+    "prompts",
     ".github",
 ]
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", ".pytest_cache")

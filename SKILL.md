@@ -4,8 +4,9 @@ description: The all-rounder frontend design playbook for distinctive, productio
 license: MIT
 compatibility: Offline-first. Optional network access is needed only for the hosted visual-reference library; the implementation catalog, playbooks, templates, and examples are bundled.
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   catalog_version: "2026-12-12"
+  content_lines: "38000+"
 ---
 
 # Circle Design
@@ -142,6 +143,18 @@ When real design evidence would help, pull references from the Circle Design lib
 | `references/stacks.md` | Framework or CSS implementation details |
 | `references/circledesign-lib.md` | When you want to study real design images before deciding |
 | `references/implementation-catalog.md` | When choosing libraries or UI components |
+| `references/deep-index.md` | Finding one relevant advanced guide without loading the whole library |
+| `references/domains/` | Domain guides: SaaS dashboards, docs, commerce, fintech, health, editorial, portfolios, and more |
+| `references/stacks/` | Stack guides: React, Next.js, Vue, Svelte, vanilla, Tailwind, Web Components, Astro |
+| `references/components/` | State, keyboard, ARIA, content, and test deep dives for common components |
+| `playbooks/` | End-to-end workflows from brief to critique and handoff |
+| `checklists/` | Pre-flight, accessibility, visual-craft, and production verification |
+| `prompts/` | Reusable research, concept, critique, implementation, refactor, and handoff prompts |
+| `references/appendix-patterns.md` | 540 context-specific patterns with checks, failure modes, and guards |
+| `references/appendix-glossary.md` | Applied design vocabulary with decisions, checks, and misuses |
+| `references/appendix-anti-patterns.md` | 540 context-specific anti-patterns with concrete repairs |
+| `references/appendix-questions.md` | 540 context-specific critique questions with evidence and levers |
+| `scripts/generate_deep_dives.py` | Regenerate the deep-dive library deterministically |
 | `assets/catalog/libraries.jsonl` | The offline 1,000+ entry implementation catalog |
 | `scripts/query_catalog.py` | Query the catalog by stack, component, mode, license, or popularity |
 | `templates/design-plan.md` | Step 2 of every project |
@@ -156,5 +169,6 @@ When real design evidence would help, pull references from the Circle Design lib
 - Do not stop at "looks fine". Ship something with a point of view.
 - Iterate at least once after your first critique.
 - Choose dependencies deliberately; the catalog is evidence, not a default.
+- Load at most one relevant deep dive per task; `references/deep-index.md` is the map, `SKILL.md` remains the loop.
 - When working across multiple passes, keep a short scratch note of what you already tried - memory is for humans, notes are for agents.
 - If the environment can screenshot, screenshot. If it can run a browser, check console and network. Evidence beats intention.
