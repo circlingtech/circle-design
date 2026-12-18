@@ -2,6 +2,26 @@
 
 All notable changes to this skill are documented here. The installed skill version is in `SKILL.md` frontmatter under `metadata.version`.
 
+## 3.0.0 - 2026-12-12
+
+### Added
+
+- Expanded the skill past **38,000 lines** of substantive, progressively loaded guidance.
+- 13 domain guides in `references/domains/`, 8 stack guides in `references/stacks/`, and 12 component deep dives in `references/components/`.
+- 6 end-to-end playbooks in `playbooks/`, 4 verification checklists in `checklists/`, and 6 prompt libraries in `prompts/`.
+- Four appendices: 540 context-specific patterns with checks and guards, 540 anti-patterns with concrete repairs, 540 critique questions with evidence and levers, and an applied design vocabulary.
+- `references/deep-index.md` as the single map for the deep-dive library.
+- `scripts/generate_deep_dives.py` for deterministic regeneration, plus a CI check that the generated files are current.
+- `tests/test_size.py`, a 15,000-line substantive-content floor, and validator checks that reject placeholder boilerplate and padded appendices.
+- `references/full-flow.md`: the mandatory gated flow (Intake -> Ground -> Plan -> Challenge -> Build -> Critique -> Handoff) that forces every task to use the catalog shortlist, one domain guide, one stack guide, per-component deep dives, the checklists, and the prompt libraries - each gate passing only on an existing artifact.
+
+### Changed
+
+- `SKILL.md` now records `metadata.version: "3.0.0"` and `metadata.content_lines: "38000+"`.
+- `README.md` and `SKILL.md` point to the deep-dive index and one example per collection.
+- `CONTRIBUTING.md` documents the generator and the depth floor.
+- The installer now includes `playbooks/`, `checklists/`, and `prompts/`.
+
 ## 2.0.0 - 2026-12-12
 
 ### Added

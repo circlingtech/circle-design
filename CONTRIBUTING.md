@@ -13,13 +13,16 @@ Circle Design is an instruction set for AI agents. A small wording change can ch
 ## Before opening a pull request
 
 ```bash
+python3 scripts/generate_deep_dives.py
 python3 scripts/validate_skill.py
 python3 -m unittest discover -s tests -v
 python3 scripts/query_catalog.py --stats
 python3 scripts/install_skill.py --project "$(mktemp -d)"
 ```
 
-The validator checks frontmatter, path tokens, Markdown links, catalog integrity, contrast pairs, guidance invariants, and the worked example. CI runs the same checks.
+The deep-dive library is generated from `scripts/generate_deep_dives.py`; edit the structured knowledge there, regenerate, and commit both the generator and its output. The validator enforces a 15,000-line floor, rejects placeholder boilerplate, and requires the appendices to contain context-specific checks, evidence, repairs, and unique lines so depth does not become filler.
+
+The validator checks frontmatter, path tokens, Markdown links, catalog integrity, contrast pairs, guidance invariants, deep-dive quality, and the worked example. CI runs the same checks plus a regeneration diff.
 
 ## Adding or correcting guidance
 

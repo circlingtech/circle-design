@@ -4,7 +4,7 @@ An all-rounder frontend design skill for AI coding agents. It turns "make it loo
 
 Not a checklist to decorate a page with - a way of making decisions.
 
-**Version 2.0.0** includes an offline catalog of **1,682 verified frontend design libraries, component collections, and UI packages** that agents can query without dumping 1,000+ links into context.
+**Version 3.0.0** is a **38,000+ line** deep-dive skill. It includes an offline catalog of **1,682 verified frontend design libraries, component collections, and UI packages**, plus 49 domain/stack/component/playbook/checklist/prompt guides and four context-specific appendices with 1,620 checkable patterns, anti-patterns, and critique questions. Agents load one relevant deep dive at a time instead of dumping everything into context.
 
 ## The loop
 
@@ -13,6 +13,8 @@ Not a checklist to decorate a page with - a way of making decisions.
 3. **Challenge** - swap test, similar-prompt test, default-dependency test, anti-slop sweep. Revise and say what changed.
 4. **Build** - implement against the quality floor: states, focus, contrast, reduced motion, 320px reflow, touch targets, real content.
 5. **Critique** - squint test, 3-second test, screenshots when available, "remove one accessory", 12-point rubric. Iterate at least once.
+
+For anything bigger than a one-line fix, the loop runs as the **full flow** ([references/full-flow.md](references/full-flow.md)): seven gated stages whose artifacts force the task to use the bundled libraries and components - one domain guide in Ground, a mandatory `query_catalog.py` shortlist (3-5 of the 1,682 entries) in Plan, one stack guide plus a component deep dive per component in Build, `checklists/` + `prompts/` in Critique, and `checklists/production.md` + `prompts/handoff-prompts.md` at Handoff. No gate passes without its artifact.
 
 ## What's inside
 
@@ -33,6 +35,19 @@ Not a checklist to decorate a page with - a way of making decisions.
 | [references/stacks.md](references/stacks.md) | Implementation notes per stack |
 | [references/circledesign-lib.md](references/circledesign-lib.md) | Hosted visual-reference library contract |
 | [references/implementation-catalog.md](references/implementation-catalog.md) | How to choose from the 1,000+ entry implementation catalog |
+| [references/full-flow.md](references/full-flow.md) | The mandatory gated procedure linking the loop to the catalog, deep dives, checklists, and prompts |
+| [references/deep-index.md](references/deep-index.md) | Index of the full deep-dive library |
+| [references/domains/saas-dashboard.md](references/domains/saas-dashboard.md) | Example domain guide; 13 domain guides live in `references/domains/` |
+| [references/stacks/react.md](references/stacks/react.md) | Example stack guide; 8 stack guides live in `references/stacks/` |
+| [references/components/dialog.md](references/components/dialog.md) | Example component deep dive; 12 component guides live in `references/components/` |
+| [playbooks/landing-page.md](playbooks/landing-page.md) | Example end-to-end playbook; 6 playbooks live in `playbooks/` |
+| [checklists/production.md](checklists/production.md) | Example verification checklist; 4 checklists live in `checklists/` |
+| [prompts/critique-prompts.md](prompts/critique-prompts.md) | Example prompt library; 6 libraries live in `prompts/` |
+| [references/appendix-patterns.md](references/appendix-patterns.md) | 540 context-specific patterns with checks, failure modes, and guards |
+| [references/appendix-glossary.md](references/appendix-glossary.md) | Applied design vocabulary with decisions, checks, and misuses |
+| [references/appendix-anti-patterns.md](references/appendix-anti-patterns.md) | 540 context-specific anti-patterns with concrete repairs |
+| [references/appendix-questions.md](references/appendix-questions.md) | 540 context-specific critique questions with evidence and levers |
+| [scripts/generate_deep_dives.py](scripts/generate_deep_dives.py) | Deterministic generator for the deep-dive library |
 | [assets/catalog/libraries.jsonl](assets/catalog/libraries.jsonl) | Offline JSONL catalog: 1,682 entries |
 | [assets/catalog/catalog-manifest.json](assets/catalog/catalog-manifest.json) | Catalog provenance, counts, filters, and checksum |
 | [scripts/query_catalog.py](scripts/query_catalog.py) | Dependency-free catalog search |
@@ -99,7 +114,14 @@ python3 scripts/validate_skill.py
 python3 -m unittest discover -s tests -v
 ```
 
-The validator checks frontmatter, every path token and Markdown link, catalog integrity and checksum, contrast regression pairs, guidance invariants, and the worked example. CI runs the same checks plus catalog query and installation smoke tests.
+The validator checks frontmatter, every path token and Markdown link, catalog integrity and checksum, contrast regression pairs, guidance invariants, deep-dive quality (no placeholder boilerplate or padded appendices), the worked example, and the **15,000-line substantive-content floor**. CI also verifies that regenerating the deep dives produces no diff, then runs catalog query and installation smoke tests.
+
+To regenerate the deep-dive library after editing the knowledge tables in `scripts/generate_deep_dives.py`:
+
+```bash
+python3 scripts/generate_deep_dives.py
+python3 scripts/validate_skill.py
+```
 
 To regenerate the catalog (maintainers only; requires `gh` or `GITHUB_TOKEN` and network access):
 
